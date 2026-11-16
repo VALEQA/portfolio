@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useBeachAtmosphere } from '../../context/BeachAtmosphereContext';
 
-export const InteractiveBeachBall: React.FC = () => {
+interface InteractiveBeachBallProps {
+  isVisible?: boolean;
+}
+
+export const InteractiveBeachBall: React.FC<InteractiveBeachBallProps> = ({ isVisible = true }) => {
   const [bouncing, setBouncing] = useState(false);
   const [bounceCount, setBounceCount] = useState(0);
   const { triggerSoundSplash } = useBeachAtmosphere();
@@ -32,10 +36,12 @@ export const InteractiveBeachBall: React.FC = () => {
                 rotate: [0, 240, 480, 640, 720],
                 scale: [1, 0.9, 1.05, 0.95, 1]
               }
-            : {
+            : isVisible
+            ? {
                 y: [0, -4, 0],
                 rotate: [-2, 3, -2]
               }
+            : false
         }
         transition={
           bouncing

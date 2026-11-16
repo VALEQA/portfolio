@@ -1,7 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-export const BeachDecorations: React.FC = () => {
+interface BeachDecorationsProps {
+  isVisible?: boolean;
+}
+
+export const BeachDecorations: React.FC<BeachDecorationsProps> = ({ isVisible = true }) => {
   return (
     <div className="absolute inset-x-0 bottom-0 h-64 z-20 pointer-events-none overflow-hidden select-none">
       <motion.div
@@ -11,7 +15,7 @@ export const BeachDecorations: React.FC = () => {
         className="absolute left-1 sm:left-6 md:left-10 bottom-1 sm:bottom-3 pointer-events-auto cursor-pointer group scale-[0.62] sm:scale-[0.85] md:scale-100 origin-bottom-left"
       >
         <motion.div
-          animate={{ rotate: [-1, 1.5, -1] }}
+          animate={isVisible ? { rotate: [-1, 1.5, -1] } : false}
           transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
           className="relative"
         >

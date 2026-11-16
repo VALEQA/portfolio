@@ -20,7 +20,7 @@ interface LetterData {
 }
 
 // Fungsi helper untuk menghasilkan data huruf nama Anda secara otomatis
-export const createLettersFromWords = (words: string[]): Omit<LetterData, 'posX' | 'posY' | 'wobble'>[] => {
+const createLettersFromWords = (words: string[]): Omit<LetterData, 'posX' | 'posY' | 'wobble'>[] => {
   const result: Omit<LetterData, 'posX' | 'posY' | 'wobble'>[] = [];
   words.forEach((wordStr, wordIdx) => {
     wordStr.trim().toUpperCase().split('').forEach((char, letterIdx) => {

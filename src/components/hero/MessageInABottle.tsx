@@ -5,7 +5,11 @@ import { useBeachAtmosphere } from '../../context/BeachAtmosphereContext';
 import { profileData } from '../../data/portfolioData';
 import { useClipboard } from '../../hooks/useClipboard';
 
-export const MessageInABottle: React.FC = () => {
+interface MessageInABottleProps {
+  isVisible?: boolean;
+}
+
+export const MessageInABottle: React.FC<MessageInABottleProps> = ({ isVisible = true }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const { triggerCorkPop, triggerSoundSplash } = useBeachAtmosphere();
@@ -31,11 +35,15 @@ export const MessageInABottle: React.FC = () => {
         title="Klik pesan dalam botol!"
       >
         <motion.div
-          animate={{
-            y: [0, -12, 0, 8, 0],
-            rotate: [-6, 8, -4, 6, -6],
-            x: [0, 4, 0, -4, 0]
-          }}
+          animate={
+            isVisible
+              ? {
+                  y: [0, -12, 0, 8, 0],
+                  rotate: [-6, 8, -4, 6, -6],
+                  x: [0, 4, 0, -4, 0]
+                }
+              : false
+          }
           transition={{
             repeat: Infinity,
             duration: 5.5,

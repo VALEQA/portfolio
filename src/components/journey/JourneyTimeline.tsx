@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll } from 'framer-motion';
 import {
   GraduationCap,
   Layers,
@@ -67,12 +67,7 @@ export const JourneyTimeline: React.FC = () => {
     offset: ['start 75%', 'end 80%']
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 30,
-    mass: 0.1,
-    restDelta: 0.001
-  });
+  const smoothProgress = scrollYProgress;
 
   return (
     <section id="journey" ref={containerRef} className="relative z-20 -mt-1 w-full select-none py-28 overflow-hidden text-[#0f172a]">

@@ -127,10 +127,10 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Easter Egg: Floating Message in a Bottle in the Sea */}
-      <MessageInABottle />
+      <MessageInABottle isVisible={isHeroVisible} />
 
       {/* Interactive Bouncing Beach Ball on Sand */}
-      <InteractiveBeachBall />
+      <InteractiveBeachBall isVisible={isHeroVisible} />
 
       <SwimmingDuck
         isVisible={isHeroVisible}
@@ -143,7 +143,7 @@ export const HeroSection: React.FC = () => {
 
       <BeachCrab ref={crabRef} isVisible={isHeroVisible} />
 
-      <BeachDecorations />
+      <BeachDecorations isVisible={isHeroVisible} />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 w-full flex-1 flex flex-col items-center justify-center -translate-y-12 sm:-translate-y-20">
         <div className="w-full flex flex-col items-center text-center">
