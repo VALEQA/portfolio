@@ -5,7 +5,8 @@ import {
   ExternalLink,
   Lock,
   Layers,
-  Smartphone
+  Smartphone,
+  Server
 } from 'lucide-react';
 import type { Project } from '../../types/portfolio';
 import { ProjectPreviewPlaceholder } from './ProjectPreviewPlaceholder';
@@ -162,6 +163,14 @@ export const FlagshipSlideCard: React.FC<FlagshipSlideCardProps> = ({
                   {project.isMobileApp ? <Smartphone className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : <ExternalLink className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
                   <span>{project.isMobileApp ? 'Buka PWA App' : 'Live Demo'}</span>
                 </a>
+              ) : !project.isMobileApp && project.demoStatusLabel ? (
+                <div
+                  className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-[#e0f2fe] text-[#0369a1] text-[11px] sm:text-xs font-mono font-bold border-2 border-[#0284c7]/50 opacity-90"
+                  title={project.demoStatusLabel}
+                >
+                  <Server className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#0284c7]" />
+                  <span>{project.demoStatusLabel}</span>
+                </div>
               ) : null}
 
               {/* repository status */}

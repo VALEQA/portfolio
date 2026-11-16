@@ -117,8 +117,8 @@ export const techStackData: TechItem[] = [
     iconKey: 'mysql',
     color: '#00758F',
     roleTag: 'Relational DB',
-    usageContext: 'Skema database relasional untuk akun user, sistem booking tiket, dan data papan peringkat balapan',
-    projectLinks: ['funcart']
+    usageContext: 'Skema database relasional untuk akun user, sistem booking tiket, dan basis data tiket ComCam',
+    projectLinks: ['funcart', 'comcam']
   },
   {
     name: 'Firebase',
@@ -133,12 +133,12 @@ export const techStackData: TechItem[] = [
   {
     name: 'Python',
     category: 'backend',
-    layer: 'database',
+    layer: 'backend',
     iconKey: 'python',
     color: '#3776AB',
-    roleTag: 'Data & Scripting',
-    usageContext: 'Eksplorasi analisis data, scripting otomatisasi, query data, dan pemodelan analitik dasar',
-    projectLinks: ['funcart']
+    roleTag: 'Backend & AI',
+    usageContext: 'Arsitektur web Flask, integrasi OpenAI API, logic AI konselor, scripting otomatisasi, dan query data analitik',
+    projectLinks: ['comcam']
   },
 
   // infrastructure and devops layer
@@ -150,7 +150,7 @@ export const techStackData: TechItem[] = [
     color: '#F05032',
     roleTag: 'Version Control',
     usageContext: 'Manajemen versi kode, branching fitur, pull request, dan koordinasi repositori tim',
-    projectLinks: ['funcart', 'langkahawal']
+    projectLinks: ['funcart', 'langkahawal', 'comcam']
   },
   {
     name: 'XAMPP',
@@ -266,6 +266,50 @@ export const projectsData: Project[] = [
       { label: 'Cloud Backend', value: 'Firebase Suite' },
       { label: 'Fokus Solusi', value: 'Child Milestones' }
     ]
+  },
+  {
+    id: 'comcam',
+    title: 'Compass Campus (ComCam)',
+    subtitle: 'Help Desk Pendidikan & Konsultasi Kampus Berbasis AI',
+    category: 'fullstack',
+    summary: 'Platform web Help Desk pendidikan terpadu untuk pencarian informasi kampus, kuisioner minat bakat, konsultasi tiket dua arah, dan asisten AI konselor hybrid.',
+    description: 'Platform web Help Desk pendidikan terpadu yang membantu calon mahasiswa dan mahasiswa dalam mencari informasi kampus, mengenali minat jurusan, serta mengajukan tiket bantuan kepada tim konselor. Dilengkapi dengan asisten AI konselor cerdas (Hybrid: Local Knowledge Base + OpenAI GPT) dan sistem tiket bantuan dua arah dengan upload lampiran berkas.',
+    architecture: [
+      'Arsitektur modular berbasis Flask Blueprints (ticket, admin, campus, recommendation, profile, auth)',
+      'Asisten AI Konselor Hybrid (Offline Local Knowledge Base + integrasi model OpenAI GPT)',
+      'Sistem Help Desk interaktif dua arah dengan thread percakapan langsung dan upload lampiran berkas',
+      'Database relasional MySQL/MariaDB dengan skema master terpusat & CLI database seeder',
+      'Proteksi keamanan terpadu: Anti brute-force Flask-Limiter & timed cryptographic password reset token'
+    ],
+    stack: [
+      'Python',
+      'Flask',
+      'MySQL',
+      'Flask-Login',
+      'Flask-Limiter',
+      'OpenAI API',
+      'JavaScript',
+      'HTML5',
+      'CSS3'
+    ],
+    highlights: [
+      'Arsitektur Modular Flask Blueprints & Database CLI Seeder',
+      'Asisten AI Konselor Cerdas (Hybrid Local Knowledge & OpenAI)',
+      'Sistem Help Desk Interaktif Dua Arah & Attachment Upload',
+      'Keamanan Berlapis (Rate Limiting & Cryptographic Tokens)'
+    ],
+    challenges: 'Merancang arsitektur modular multi-blueprint dengan manajemen sesi aman, proteksi brute-force dengan Flask-Limiter, serta integrasi responsif model AI konselor hybrid.',
+    role: 'Full-Stack Python Developer',
+    githubUrl: 'https://github.com/VALEQA/Compass-Campuss',
+    demoStatusLabel: 'Flask Web App (Local Environment)',
+    imageUrl: '/projects/comcam.svg',
+    imageFit: 'contain',
+    featured: true,
+    metrics: [
+      { label: 'Arsitektur Sistem', value: 'Flask Blueprints' },
+      { label: 'Kecerdasan AI', value: 'Hybrid GPT & Local' },
+      { label: 'Keamanan', value: 'Rate-Limited & Token' }
+    ]
   }
 ];
 
@@ -317,5 +361,21 @@ export const experienceData: ExperienceItem[] = [
       'Kolaborasi Git & Manajemen Repositori Bersama'
     ],
     tech: ['Flutter', 'Dart', 'Firebase Auth', 'Firestore', 'Firebase Storage', 'Git']
+  },
+  {
+    id: 'proj-comcam',
+    period: '2024 / Proyek Terkini',
+    role: 'Full-Stack Python Developer',
+    organization: 'Proyek Compass Campus (ComCam)',
+    badge: 'Help Desk Pendidikan & AI',
+    category: 'project',
+    description:
+      'Merancang dan membangun platform web help desk pendidikan terpadu dengan arsitektur modular Flask Blueprints, sistem tiket dua arah, kuisioner minat bakat, dan asisten konselor AI hybrid.',
+    highlights: [
+      'Implementasi Arsitektur Modular Multi-Blueprint di Flask',
+      'Integrasi AI Konselor Cerdas (Hybrid Local Knowledge & OpenAI)',
+      'Penerapan Proteksi Keamanan Berlapis (Flask-Limiter & Token Serializer)'
+    ],
+    tech: ['Python', 'Flask', 'MySQL', 'Flask-Limiter', 'OpenAI API', 'JavaScript', 'HTML5', 'CSS3']
   }
 ];

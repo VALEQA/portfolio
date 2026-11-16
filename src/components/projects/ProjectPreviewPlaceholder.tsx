@@ -31,7 +31,7 @@ export const ProjectPreviewPlaceholder: React.FC<ProjectPreviewPlaceholderProps>
               ? project.demoUrl.replace(/^https?:\/\//, '')
               : isMobile
               ? (project.stack.includes('Flutter') ? `app://${project.id}.flutter` : `app://${project.id}.mobile`)
-              : `https://${project.id}.app`}
+              : project.demoStatusLabel ? 'http://localhost:5001' : `https://${project.id}.app`}
           </div>
         </div>
 
