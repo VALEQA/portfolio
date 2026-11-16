@@ -91,6 +91,7 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
     const starsRef = useRef<Star[]>([]);
     const animRef = useRef<number | null>(null);
     const timeRef = useRef<number>(0);
+    const gradRef = useRef<{ key: string; grad: CanvasGradient } | null>(null);
 
     const triggerSplash = (clientX: number, clientY: number, intensity: number = 1) => {
       const canvas = canvasRef.current;
@@ -218,26 +219,37 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
           return shoreBaseY + tidalCycle * tideAmplitude + Math.sin(x * 0.0045 + t * 0.5) * 8 + Math.cos(x * 0.009 - t * 0.3) * 4;
         };
 
-        // Draw Sky Background / Ocean Gradient
-        const oceanGrad = ctx.createLinearGradient(0, 0, 0, shoreBaseY);
-        oceanGrad.addColorStop(0, palette.ocean[0]);
-        oceanGrad.addColorStop(0.35, palette.ocean[1]);
-        oceanGrad.addColorStop(0.70, palette.ocean[2]);
-        oceanGrad.addColorStop(1, palette.ocean[3]);
+        // Draw Sky Background / Ocean Gradient (Cached)
+        const gradKey = `${mode}-${Math.round(shoreBaseY)}`;
+        let oceanGrad: CanvasGradient;
+        if (gradRef.current && gradRef.current.key === gradKey) {
+          oceanGrad = gradRef.current.grad;
+        } else {
+          oceanGrad = ctx.createLinearGradient(0, 0, 0, shoreBaseY);
+          oceanGrad.addColorStop(0, palette.ocean[0]);
+          oceanGrad.addColorStop(0.35, palette.ocean[1]);
+          oceanGrad.addColorStop(0.70, palette.ocean[2]);
+          oceanGrad.addColorStop(1, palette.ocean[3]);
+          gradRef.current = { key: gradKey, grad: oceanGrad };
+        }
         ctx.fillStyle = oceanGrad;
         ctx.fillRect(0, 0, width, height);
 
         // Sky atmosphere features
         if (mode === 'night') {
-          // Night twinkling stars
+          // Night twinkling stars (optimized without expensive shadowBlur)
           ctx.save();
           for (const star of starsRef.current) {
             const alpha = 0.35 + (Math.sin(t * star.speed + star.phase) + 1) * 0.32;
+            // Soft outer halo
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.radius * 2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(56, 189, 248, ${alpha * 0.35})`;
+            ctx.fill();
+            // Core star
             ctx.beginPath();
             ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-            ctx.shadowColor = '#38bdf8';
-            ctx.shadowBlur = 4;
             ctx.fill();
           }
           ctx.restore();
@@ -255,11 +267,15 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
           ctx.arc(sunX, sunY, 160, 0, Math.PI * 2);
           ctx.fill();
 
+          // Soft warm ring halo
+          ctx.beginPath();
+          ctx.arc(sunX, sunY, 34, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.45)';
+          ctx.fill();
+
           ctx.beginPath();
           ctx.arc(sunX, sunY, 26, 0, Math.PI * 2);
           ctx.fillStyle = '#fffbeb';
-          ctx.shadowColor = '#f59e0b';
-          ctx.shadowBlur = 18;
           ctx.fill();
           ctx.restore();
         } else {
@@ -338,14 +354,16 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
           if (x === 0) ctx.moveTo(x, cy);
           else ctx.lineTo(x, cy);
         }
-        ctx.strokeStyle = palette.foam;
-        ctx.lineWidth = 3.8;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         if (mode === 'night') {
-          ctx.shadowColor = '#38bdf8';
-          ctx.shadowBlur = 8;
+          // Fast bloom without shadowBlur
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+          ctx.lineWidth = 7.0;
+          ctx.stroke();
         }
+        ctx.strokeStyle = palette.foam;
+        ctx.lineWidth = 3.8;
         ctx.stroke();
 
         // Surf Bubbles
@@ -401,9 +419,7 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
           ctx.save();
           ctx.beginPath();
           ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${d.alpha})`;
-          ctx.shadowColor = palette.splashShadow;
-          ctx.shadowBlur = 6;
+          ctx.fillStyle = `rgba(255, 255, 255, ${d.alpha * 0.95})`;
           ctx.fill();
           ctx.restore();
         }
@@ -417,6 +433,9 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
             isVisible = entry.isIntersecting;
             if (isVisible && !animRef.current && isRunning) {
               animRef.current = requestAnimationFrame(render);
+            } else if (!isVisible && animRef.current) {
+              cancelAnimationFrame(animRef.current);
+              animRef.current = null;
             }
           });
         },

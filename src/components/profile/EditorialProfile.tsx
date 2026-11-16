@@ -1,6 +1,6 @@
 import { profileData } from '../../data/portfolioData';
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring, type Variants } from 'framer-motion';
+import { motion, useScroll, useTransform, type Variants } from 'framer-motion';
 import { FloodWaveOverlay } from './FloodWaveOverlay';
 import { ProfileDuneBackground } from './ProfileDuneBackground';
 import { ProfilePhotoCard } from './ProfilePhotoCard';
@@ -76,15 +76,8 @@ export const EditorialProfile: React.FC = () => {
     offset: ['start end', 'end start']
   });
 
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 30,
-    mass: 0.1,
-    restDelta: 0.001
-  });
-
-  const scrollParallaxLeft = useTransform(smoothScroll, [0, 1], [30, -25]);
-  const scrollParallaxRight = useTransform(smoothScroll, [0, 1], [50, -35]);
+  const scrollParallaxLeft = useTransform(scrollYProgress, [0, 1], [30, -25]);
+  const scrollParallaxRight = useTransform(scrollYProgress, [0, 1], [50, -35]);
 
   const handleTriggerFlood = () => {
     if (floodState !== 'pristine') return;

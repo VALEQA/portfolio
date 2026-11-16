@@ -33,7 +33,7 @@ interface NavbarThemeConfig {
 
 const sectionThemes: Record<string, NavbarThemeConfig> = {
   hero: {
-    headerBgScrolled: 'bg-[#0284c7]/85 backdrop-blur-xl',
+    headerBgScrolled: 'bg-[#0284c7]/95',
     headerBorderScrolled: 'border-[#38bdf8]/40',
     headerShadowScrolled: 'shadow-[0_8px_32px_rgba(2,132,199,0.35)]',
     themeMode: 'dark',
@@ -51,11 +51,11 @@ const sectionThemes: Record<string, NavbarThemeConfig> = {
     emailBtnBorder: 'border-white/30 hover:border-[#fff9d4]',
     emailBtnText: 'text-white',
     emailIconColor: 'text-[#fff9d4]',
-    mobileMenuBg: 'bg-[#0284c7]/95 backdrop-blur-2xl',
+    mobileMenuBg: 'bg-[#0284c7]/95',
     mobileMenuBorder: 'border-[#38bdf8]/40'
   },
   about: {
-    headerBgScrolled: 'bg-[#fdf6db]/92 backdrop-blur-xl',
+    headerBgScrolled: 'bg-[#fdf6db]/98',
     headerBorderScrolled: 'border-[#0f172a]/20',
     headerShadowScrolled: 'shadow-[0_8px_24px_rgba(15,23,42,0.08)]',
     themeMode: 'light',
@@ -73,11 +73,11 @@ const sectionThemes: Record<string, NavbarThemeConfig> = {
     emailBtnBorder: 'border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a]',
     emailBtnText: 'text-[#0f172a] font-bold',
     emailIconColor: 'text-[#0284c7]',
-    mobileMenuBg: 'bg-[#fdf6db]/95 backdrop-blur-2xl',
+    mobileMenuBg: 'bg-[#fdf6db]/95',
     mobileMenuBorder: 'border-[#0f172a]/25'
   },
   projects: {
-    headerBgScrolled: 'bg-[#034d70]/92 backdrop-blur-xl',
+    headerBgScrolled: 'bg-[#034d70]/95',
     headerBorderScrolled: 'border-[#38bdf8]/40',
     headerShadowScrolled: 'shadow-[0_8px_32px_rgba(3,77,112,0.45)]',
     themeMode: 'dark',
@@ -95,11 +95,11 @@ const sectionThemes: Record<string, NavbarThemeConfig> = {
     emailBtnBorder: 'border-white/30 hover:border-[#38bdf8]',
     emailBtnText: 'text-white',
     emailIconColor: 'text-[#38bdf8]',
-    mobileMenuBg: 'bg-[#034d70]/95 backdrop-blur-2xl',
+    mobileMenuBg: 'bg-[#034d70]/95',
     mobileMenuBorder: 'border-[#38bdf8]/40'
   },
   stack: {
-    headerBgScrolled: 'bg-[#fdf6db]/92 backdrop-blur-xl',
+    headerBgScrolled: 'bg-[#fdf6db]/98',
     headerBorderScrolled: 'border-[#0f172a]/20',
     headerShadowScrolled: 'shadow-[0_8px_24px_rgba(15,23,42,0.08)]',
     themeMode: 'light',
@@ -117,11 +117,11 @@ const sectionThemes: Record<string, NavbarThemeConfig> = {
     emailBtnBorder: 'border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a]',
     emailBtnText: 'text-[#0f172a] font-bold',
     emailIconColor: 'text-[#0284c7]',
-    mobileMenuBg: 'bg-[#fdf6db]/95 backdrop-blur-2xl',
+    mobileMenuBg: 'bg-[#fdf6db]/95',
     mobileMenuBorder: 'border-[#0f172a]/25'
   },
   activity: {
-    headerBgScrolled: 'bg-[#edd69a]/92 backdrop-blur-xl',
+    headerBgScrolled: 'bg-[#edd69a]/98',
     headerBorderScrolled: 'border-[#0f172a]/20',
     headerShadowScrolled: 'shadow-[0_8px_24px_rgba(15,23,42,0.1)]',
     themeMode: 'light',
@@ -139,11 +139,11 @@ const sectionThemes: Record<string, NavbarThemeConfig> = {
     emailBtnBorder: 'border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a]',
     emailBtnText: 'text-[#0f172a] font-bold',
     emailIconColor: 'text-[#15803d]',
-    mobileMenuBg: 'bg-[#edd69a]/95 backdrop-blur-2xl',
+    mobileMenuBg: 'bg-[#edd69a]/95',
     mobileMenuBorder: 'border-[#0f172a]/25'
   },
   journey: {
-    headerBgScrolled: 'bg-[#0284c7]/90 backdrop-blur-xl',
+    headerBgScrolled: 'bg-[#0284c7]/95',
     headerBorderScrolled: 'border-[#38bdf8]/45',
     headerShadowScrolled: 'shadow-[0_8px_32px_rgba(2,132,199,0.4)]',
     themeMode: 'dark',
@@ -161,11 +161,11 @@ const sectionThemes: Record<string, NavbarThemeConfig> = {
     emailBtnBorder: 'border-white/30 hover:border-[#fff9d4]',
     emailBtnText: 'text-white',
     emailIconColor: 'text-[#fff9d4]',
-    mobileMenuBg: 'bg-[#0284c7]/95 backdrop-blur-2xl',
+    mobileMenuBg: 'bg-[#0284c7]/95',
     mobileMenuBorder: 'border-[#38bdf8]/45'
   },
   contact: {
-    headerBgScrolled: 'bg-[#024a68]/92 backdrop-blur-xl',
+    headerBgScrolled: 'bg-[#024a68]/95',
     headerBorderScrolled: 'border-[#38bdf8]/40',
     headerShadowScrolled: 'shadow-[0_8px_32px_rgba(2,74,104,0.5)]',
     themeMode: 'dark',
@@ -183,7 +183,7 @@ const sectionThemes: Record<string, NavbarThemeConfig> = {
     emailBtnBorder: 'border-white/30 hover:border-[#fde047]',
     emailBtnText: 'text-white',
     emailIconColor: 'text-[#fde047]',
-    mobileMenuBg: 'bg-[#024a68]/95 backdrop-blur-2xl',
+    mobileMenuBg: 'bg-[#024a68]/95',
     mobileMenuBorder: 'border-[#38bdf8]/40'
   }
 };
@@ -288,7 +288,7 @@ export const NavigationBar: React.FC = () => {
         </button>
 
         <nav
-          className={`hidden md:flex items-center relative p-1.5 rounded-full backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-200 ease-out ${currentTheme.navContainerBg} border ${currentTheme.navContainerBorder} ${currentTheme.navContainerShadow}`}
+          className={`hidden md:flex items-center relative p-1.5 rounded-full transition-[background-color,border-color,box-shadow] duration-200 ease-out ${currentTheme.navContainerBg} border ${currentTheme.navContainerBorder} ${currentTheme.navContainerShadow}`}
         >
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
@@ -332,7 +332,7 @@ export const NavigationBar: React.FC = () => {
           <button
             type="button"
             onClick={() => copy(profileData.contact.email)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-mono transition-all duration-300 backdrop-blur-xl cursor-pointer group active:scale-95 ${currentTheme.emailBtnBg} ${currentTheme.emailBtnBorder} ${currentTheme.emailBtnText}`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-mono transition-all duration-300 cursor-pointer group active:scale-95 ${currentTheme.emailBtnBg} ${currentTheme.emailBtnBorder} ${currentTheme.emailBtnText}`}
             title="Salin email"
           >
             {copied ? (
@@ -353,7 +353,7 @@ export const NavigationBar: React.FC = () => {
           <button
             type="button"
             onClick={() => copy(profileData.contact.email)}
-            className={`p-2.5 rounded-xl border transition-all duration-300 backdrop-blur-md shadow-sm active:scale-95 ${currentTheme.emailBtnBg} ${currentTheme.emailBtnBorder} ${currentTheme.emailBtnText}`}
+            className={`p-2.5 rounded-xl border transition-all duration-300 shadow-sm active:scale-95 ${currentTheme.emailBtnBg} ${currentTheme.emailBtnBorder} ${currentTheme.emailBtnText}`}
             aria-label="Salin email"
           >
             {copied ? (
@@ -365,7 +365,7 @@ export const NavigationBar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2.5 rounded-xl border transition-all duration-300 backdrop-blur-md shadow-sm active:scale-95 ${currentTheme.emailBtnBg} ${currentTheme.emailBtnBorder} ${currentTheme.emailBtnText}`}
+            className={`p-2.5 rounded-xl border transition-all duration-300 shadow-sm active:scale-95 ${currentTheme.emailBtnBg} ${currentTheme.emailBtnBorder} ${currentTheme.emailBtnText}`}
             aria-label="Buka menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

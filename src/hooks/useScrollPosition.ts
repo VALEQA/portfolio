@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { scrollToTarget } from './useLenisSmoothScroll';
 
 export function useScrollPosition() {
-  const [scrollY, setScrollY] = useState<number>(0);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
 
   useEffect(() => {
@@ -10,14 +9,12 @@ export function useScrollPosition() {
 
     const handleScroll = () => {
       if (!ticking) {
+        ticking = true;
         window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          setScrollY(currentScrollY);
-          const nextIsScrolled = currentScrollY > 40;
+          const nextIsScrolled = window.scrollY > 40;
           setIsScrolled((prev) => (prev !== nextIsScrolled ? nextIsScrolled : prev));
           ticking = false;
         });
-        ticking = true;
       }
     };
 
@@ -30,5 +27,5 @@ export function useScrollPosition() {
     scrollToTarget(`#${id}`, -80);
   };
 
-  return { scrollY, isScrolled, scrollToSection };
+  return { isScrolled, scrollToSection };
 }

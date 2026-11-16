@@ -5,6 +5,7 @@ import type { PanInfo } from 'framer-motion';
 export type DuckExpression = 'normal' | 'lifted' | 'impact' | 'happy';
 
 interface SwimmingDuckProps {
+  isVisible?: boolean;
   expression?: DuckExpression;
   onDuckDrop: (clientX: number, clientY: number, velocity: number, duckRect?: DOMRect) => void;
   onDuckSwim: (clientX: number, clientY: number) => void;
@@ -39,6 +40,7 @@ const createShuffledDeck = (items: string[], lastItem?: string): string[] => {
 };
 
 export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
+  isVisible = true,
   expression = 'normal',
   onDuckDrop,
   onDuckSwim,
@@ -74,6 +76,7 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
   }, [expression, y]);
 
   useEffect(() => {
+    if (!isVisible) return;
     const blinkInterval = setInterval(() => {
       setIsBlinking(true);
       setTimeout(() => {
@@ -82,10 +85,10 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
     }, 4200);
 
     return () => clearInterval(blinkInterval);
-  }, []);
+  }, [isVisible]);
 
   useEffect(() => {
-    if (isGrabbed || isWaddling) {
+    if (!isVisible || isGrabbed || isWaddling) {
       const timer = setTimeout(() => {
         setCurrentQuip(null);
       }, 0);
@@ -112,11 +115,11 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
     }, 7200);
 
     return () => clearInterval(quipInterval);
-  }, [isGrabbed, isWaddling]);
+  }, [isVisible, isGrabbed, isWaddling]);
 
   // swimming loop across the screen with collision check
   useEffect(() => {
-    if (isGrabbed || isWaddling) return;
+    if (!isVisible || isGrabbed || isWaddling) return;
 
     let animId: number;
     let lastTime = performance.now();
@@ -151,11 +154,11 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
 
     animId = requestAnimationFrame(swimLoop);
     return () => cancelAnimationFrame(animId);
-  }, [isGrabbed, isWaddling, onDuckSwim, x]);
+  }, [isVisible, isGrabbed, isWaddling, onDuckSwim, x]);
 
   // moving upward back into shallow water
   useEffect(() => {
-    if (!isWaddling || isGrabbed) return;
+    if (!isVisible || !isWaddling || isGrabbed) return;
 
     let animId: number;
     let lastTime = performance.now();
@@ -190,7 +193,7 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
 
     animId = requestAnimationFrame(waddleStep);
     return () => cancelAnimationFrame(animId);
-  }, [isWaddling, isGrabbed, onDuckSplash, onDuckWaddle, y]);
+  }, [isVisible, isWaddling, isGrabbed, onDuckSplash, onDuckWaddle, y]);
 
   const handleDragStart = () => {
     setIsGrabbed(true);
@@ -425,7 +428,7 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
             initial={{ opacity: 0, scale: 0.75, y: 6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.75, y: 6 }}
-            className="absolute -top-10 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-2xl bg-white/95 text-[#02587a] text-xs font-bold shadow-xl border border-[#38bdf8] whitespace-nowrap flex items-center gap-1.5 backdrop-blur-md"
+            className="absolute -top-10 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-2xl bg-white/95 text-[#02587a] text-xs font-bold shadow-xl border border-[#38bdf8] whitespace-nowrap flex items-center gap-1.5 "
           >
             <span className="drop-shadow-xs">{currentQuip}</span>
           </motion.div>

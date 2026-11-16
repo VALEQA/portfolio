@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring, type MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import type { Project, ProjectCategory } from '../../types/portfolio';
 import { projectsData } from '../../data/portfolioData';
 import { FlagshipSlideCard } from './FlagshipProjectParallax';
@@ -114,13 +114,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ onOpenProject 
     offset: ['start start', 'end end']
   });
 
-  // responsive spring synced with Lenis smooth scrolling
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 260,
-    damping: 32,
-    mass: 0.1,
-    restDelta: 0.0005
-  });
+  const smoothProgress = scrollYProgress;
 
   return (
     <section

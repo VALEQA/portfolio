@@ -33,7 +33,11 @@ const createShuffledDeck = (items: string[], lastItem?: string): string[] => {
   return deck;
 };
 
-export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
+export interface BeachCrabProps {
+  isVisible?: boolean;
+}
+
+export const BeachCrab = forwardRef<BeachCrabHandle, BeachCrabProps>(({ isVisible = true }, ref) => {
   const screenInitialWidth = typeof window !== 'undefined' ? window.innerWidth + 80 : 1500;
   const x = useMotionValue(screenInitialWidth);
   const [currentQuip, setCurrentQuip] = useState<string | null>(null);
@@ -70,6 +74,7 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
   }));
 
   useEffect(() => {
+    if (!isVisible) return;
     let animId: number;
     let lastTime = performance.now();
 
@@ -95,9 +100,10 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
 
     animId = requestAnimationFrame(scuttleLoop);
     return () => cancelAnimationFrame(animId);
-  }, [x]);
+  }, [isVisible, x]);
 
   useEffect(() => {
+    if (!isVisible) return;
     const quipInterval = setInterval(() => {
       if (crabRef.current && !isStunnedRef.current) {
         const rect = crabRef.current.getBoundingClientRect();
@@ -118,7 +124,7 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
     }, 8800);
 
     return () => clearInterval(quipInterval);
-  }, []);
+  }, [isVisible]);
 
   return (
     <motion.div
@@ -262,7 +268,7 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
             initial={{ opacity: 0, scale: 0.75, y: 6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.75, y: 6 }}
-            className="absolute -top-9 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/95 text-[#c2410c] text-[11px] font-bold shadow-lg border border-[#f97316] whitespace-nowrap backdrop-blur-xs flex items-center gap-1"
+            className="absolute -top-9 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/95 text-[#c2410c] text-[11px] font-bold shadow-lg border border-[#f97316] whitespace-nowrap  flex items-center gap-1"
           >
             <span>{currentQuip}</span>
           </motion.div>

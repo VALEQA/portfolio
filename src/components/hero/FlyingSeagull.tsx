@@ -31,7 +31,11 @@ const ALTITUDE_ZONES = [
   { min: 58, max: 68 }
 ];
 
-export const FlyingSeagull: React.FC = () => {
+interface FlyingSeagullProps {
+  isVisible?: boolean;
+}
+
+export const FlyingSeagull: React.FC<FlyingSeagullProps> = ({ isVisible = true }) => {
   const [direction, setDirection] = useState<'ltr' | 'rtl'>('ltr');
   const [altitudePercent, setAltitudePercent] = useState<number>(14);
   const [currentQuip, setCurrentQuip] = useState<string | null>(null);
@@ -43,6 +47,7 @@ export const FlyingSeagull: React.FC = () => {
   const lastQuipRef = useRef<string>('');
 
   useEffect(() => {
+    if (!isVisible) return;
     let animId: number;
     let lastTime = performance.now();
 
@@ -87,9 +92,10 @@ export const FlyingSeagull: React.FC = () => {
 
     animId = requestAnimationFrame(flightLoop);
     return () => cancelAnimationFrame(animId);
-  }, [direction, x]);
+  }, [isVisible, direction, x]);
 
   useEffect(() => {
+    if (!isVisible) return;
     const quipInterval = setInterval(() => {
       if (seagullRef.current) {
         const rect = seagullRef.current.getBoundingClientRect();
@@ -110,7 +116,7 @@ export const FlyingSeagull: React.FC = () => {
     }, 8500);
 
     return () => clearInterval(quipInterval);
-  }, []);
+  }, [isVisible]);
 
   return (
     <motion.div
@@ -201,7 +207,7 @@ export const FlyingSeagull: React.FC = () => {
               initial={{ opacity: 0, scale: 0.75, y: 6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.75, y: 6 }}
-              className={`absolute -top-9 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/95 text-[#0284c7] text-[11px] font-bold shadow-lg border border-[#38bdf8] whitespace-nowrap backdrop-blur-xs flex items-center gap-1 ${
+              className={`absolute -top-9 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/95 text-[#0284c7] text-[11px] font-bold shadow-lg border border-[#38bdf8] whitespace-nowrap  flex items-center gap-1 ${
                 direction === 'rtl' ? '-scale-x-100' : 'scale-x-100'
               }`}
             >

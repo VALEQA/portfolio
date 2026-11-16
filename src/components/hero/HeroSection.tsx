@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { ArrowDown, Download, ExternalLink } from 'lucide-react';
 import { OceanHeroCanvas } from './OceanHeroCanvas';
 import type { OceanHeroHandle } from './OceanHeroCanvas';
@@ -19,6 +19,8 @@ import { profileData } from '../../data/portfolioData';
 import { scrollToTarget } from '../../hooks/useLenisSmoothScroll';
 
 export const HeroSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isHeroVisible, setIsHeroVisible] = useState(true);
   const oceanRef = useRef<OceanHeroHandle | null>(null);
   const stageRef = useRef<HeroPhysicsStageHandle | null>(null);
   const crabRef = useRef<BeachCrabHandle | null>(null);
@@ -26,6 +28,21 @@ export const HeroSection: React.FC = () => {
   const { triggerSoundSplash } = useBeachAtmosphere();
 
   const collisionCooldownRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsHeroVisible(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleSplash = (clientX: number, clientY: number, intensity: number) => {
     if (oceanRef.current) {
@@ -93,12 +110,16 @@ export const HeroSection: React.FC = () => {
   };
 
   return (
-    <section id="hero" className="relative w-full h-screen min-h-[700px] flex flex-col justify-between pt-16 pb-10 overflow-hidden select-none">
+    <section
+      id="hero"
+      ref={sectionRef}
+      className="relative w-full h-screen min-h-[700px] flex flex-col justify-between pt-16 pb-10 overflow-hidden select-none"
+    >
       <div className="absolute inset-0 z-0 pointer-events-auto">
         <OceanHeroCanvas ref={oceanRef} />
       </div>
 
-      <FlyingSeagull />
+      <FlyingSeagull isVisible={isHeroVisible} />
 
       {/* Floating Beach Atmosphere & Waves Audio Control Dock */}
       <div className="absolute top-20 sm:top-24 right-4 sm:right-8 z-30">
@@ -112,6 +133,7 @@ export const HeroSection: React.FC = () => {
       <InteractiveBeachBall />
 
       <SwimmingDuck
+        isVisible={isHeroVisible}
         expression={duckExpression}
         onDuckDrop={handleDuckDrop}
         onDuckSwim={handleDuckSwim}
@@ -119,7 +141,7 @@ export const HeroSection: React.FC = () => {
         onDuckWaddle={checkDuckCrabCollision}
       />
 
-      <BeachCrab ref={crabRef} />
+      <BeachCrab ref={crabRef} isVisible={isHeroVisible} />
 
       <BeachDecorations />
 
